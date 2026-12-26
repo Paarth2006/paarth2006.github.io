@@ -1,0 +1,86 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url(schibsted.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --ink: #1d2736;
+  --soft: #4d5a6b;
+  --day: #f4f8fa;
+  --space: #060a18;
+  --dusk: #2c3548;
+  --link: #1c5d93;
+  --glow: #ffd68f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--day); color: var(--ink); font: 400 1.125rem/1.6 "Schibsted Grotesk", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+
+/* The sky in the portrait continues across the whole header. */
+.sky {
+  position: relative; overflow: hidden; height: clamp(26rem, 46vw, 40rem);
+  background: url(img/sky-left.png) left / 20% 100% no-repeat, url(img/sky-right.png) right / 80.5% 100% no-repeat;
+}
+.portrait { position: absolute; bottom: 0; left: 4%; height: 100%; width: auto; max-width: none; }
+.sky-text { position: absolute; z-index: 1; left: 54%; right: 1.5rem; top: 50%; transform: translateY(-56%); }
+h1 { font-size: clamp(3.25rem, 8vw, 7rem); font-weight: 800; }
+.sky-text p { margin-top: 1rem; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.35; }
+nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.5rem; }
+nav a { color: var(--ink); font-weight: 600; padding-block: 0.4rem; }
+
+.intro { padding-block: clamp(3.5rem, 8vw, 7rem); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: -0.015em; }
+.intro { max-width: 46rem; margin-left: max(1.5rem, calc((100% - 68rem) / 2)); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.copy p + p, .speaksync p + p { margin-top: 1rem; }
+article h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; }
+.lead { margin: 0.75rem 0 1.25rem; font-size: 1.35rem; line-height: 1.35; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-weight: 600; }
+.copy .links { margin-top: 1.5rem; }
+
+.zeitreise { background: var(--space); color: #dfe6f3; }
+.zeitreise .split { padding-block: clamp(4rem, 8vw, 7rem); }
+.zeitreise h2 { color: #fff; }
+.zeitreise a { color: #9cc7ff; }
+.zeitreise .note { font-size: 0.95rem; color: #9aa6bd; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.phones img { border-radius: 2rem; box-shadow: 0 0 0 1px #2a3550; }
+.phones img + img { margin-top: 3.5rem; }
+
+.walldrift { padding-block: clamp(4rem, 9vw, 8rem); }
+.menus { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.menus img { border-radius: 0.9rem 0 0 0.9rem; height: clamp(15rem, 26vw, 19rem); width: 100%; object-fit: cover; object-position: top; }
+.menus img + img { border-radius: 0 0.9rem 0.9rem 0; }
+
+.speaksync { padding-bottom: clamp(4rem, 9vw, 8rem); }
+.speaksync p { max-width: 38rem; }
+
+.plain { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+.plain h2, footer h2 { font-size: 2rem; font-weight: 700; }
+dl { display: grid; gap: 2rem; }
+dt { font-size: 1.25rem; font-weight: 700; }
+dt span { font-size: 1rem; font-weight: 400; color: var(--soft); margin-left: 0.5rem; }
+dd { max-width: 38rem; color: var(--soft); }
+section { scroll-margin-top: 1.5rem; }
+
+footer { background: var(--dusk); color: #e8edf5; padding-block: clamp(3.5rem, 7vw, 6rem); }
+footer p { margin-top: 0.75rem; }
+footer .links { margin-top: 1.5rem; }
+footer a { color: var(--glow); }
+
+@media (max-width: 48rem) {
+  .sky { height: auto; padding-top: 3.5rem; background: #c2d3d9; }
+  .sky-text { position: relative; inset: auto; transform: none; padding-inline: 1.5rem; }
+  .portrait { position: relative; left: 50%; transform: translateX(-50%); height: auto; width: max(100%, 26rem); margin-top: -1rem;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  nav { gap: 0.2rem 1.1rem; font-size: 1rem; }
+  .split, .plain { grid-template-columns: 1fr; }
+  .walldrift .copy { order: -1; }
+  dt span { display: block; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
