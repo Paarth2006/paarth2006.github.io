@@ -1,6 +1,8 @@
 @font-face { font-family: "Schibsted Grotesk"; src: url(schibsted.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 
 :root {
+  color-scheme: light dark;
+  --sky-ink: #1d2736;
   --ink: #1d2736;
   --soft: #4d5a6b;
   --day: #f4f8fa;
@@ -8,6 +10,16 @@
   --dusk: #2c3548;
   --link: #1c5d93;
   --glow: #ffd68f;
+}
+
+/* The sunset header and the Zeitreise section look the same in both modes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8edf5;
+    --soft: #a9b5c6;
+    --day: #161d2b;
+    --link: #8fc1f2;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -23,6 +35,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 
 /* The sky in the portrait continues across the whole header. */
 .sky {
+  color: var(--sky-ink);
   position: relative; overflow: hidden; height: clamp(26rem, 46vw, 40rem);
   background: url(img/sky-left.png) left / 20% 100% no-repeat, url(img/sky-right.png) right / 80.5% 100% no-repeat;
 }
@@ -31,7 +44,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 h1 { font-size: clamp(3.25rem, 8vw, 7rem); font-weight: 800; }
 .sky-text p { margin-top: 1rem; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.35; }
 nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.5rem; }
-nav a { color: var(--ink); font-weight: 600; padding-block: 0.4rem; }
+nav a { color: var(--sky-ink); font-weight: 600; padding-block: 0.4rem; }
 
 .intro { padding-block: clamp(3.5rem, 8vw, 7rem); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: -0.015em; }
 .intro { max-width: 46rem; margin-left: max(1.5rem, calc((100% - 68rem) / 2)); }
